@@ -33,7 +33,7 @@ function MapDropDown() {
             color='white'
             className='h-14 w-14 '
           />
-          <h1 className='text-5xl text-white'> موقعنا بالكويت</h1>
+          <p className='text-5xl text-white'> موقعنا بالكويت</p>
         </Link>
         <ul className='flex items-center gap-8 pt-[15px] mt-4'>
           {MapShareLinks.map((link) => {

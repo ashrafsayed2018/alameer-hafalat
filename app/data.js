@@ -1,9 +1,6 @@
 import '@fortawesome/fontawesome-svg-core/styles.css'
 import {
-  faFacebookF,
   faInstagram,
-  faSnapchatSquare,
-  faTiktok,
   faWhatsapp,
 } from '@fortawesome/free-brands-svg-icons'
 import { faPhone } from '@fortawesome/free-solid-svg-icons'
@@ -46,6 +43,7 @@ export const NavLinks = [
   },
 ]
 export const SiteInfo = {
+  name: 'الأمير للحفلات',
   title: 'الأمير للحفلات لتأجير مستلزمات المناسبات بالكويت 96650623',
   description: `- الأمير للحفلات في الكويت يوفر تأجير كراسي وطاولات وخيام وكوش وتجهيز مناسبات وضيافة مع خدمة سريعة لجميع مناطق الكويت. اتصل الآن على 96650623.`,
   fullDescription:
@@ -53,9 +51,37 @@ export const SiteInfo = {
   heroImage: '/images/hero.webp',
   mobileNumber: '96650623',
   whatsappNumber: '96596650623',
+  telHref: 'tel:+96596650623',
   instagramUrl:
     'https://www.instagram.com/afrah_alamyr122/?igshid=NGExMmI2YTkyZg%3D%3D',
 }
+
+export const HomeFaqs = [
+  {
+    question: 'ما هي المناطق التي تغطيها خدمات الأمير للحفلات؟',
+    answer:
+      'نغطي جميع محافظات الكويت: العاصمة، حولي، الفروانية، الجهراء، الأحمدي ومبارك الكبير، مع توصيل وتركيب في الموقع.',
+  },
+  {
+    question: 'كم يوماً قبل المناسبة يجب أن أحجز؟',
+    answer:
+      'ننصح بالحجز قبل 3 إلى 7 أيام على الأقل، وقبل أسبوعين في مواسم الأعراس والأعياد. ويمكننا تلبية بعض الطلبات العاجلة في نفس اليوم حسب التوفر.',
+  },
+  {
+    question: 'هل يشمل السعر التوصيل والتركيب؟',
+    answer:
+      'نعم، فريقنا يتولى التوصيل والترتيب في موقع المناسبة ثم الفك والاستلام بعد انتهائها. تواصل معنا لمعرفة السعر حسب الكمية والمنطقة.',
+  },
+  {
+    question: 'هل يمكن حجز أكثر من خدمة في طلب واحد؟',
+    answer:
+      'بالتأكيد، يمكنك حجز الكراسي والطاولات والخيام والمكيفات والضيافة وغيرها في طلب واحد، وننسق التجهيز كاملاً في موعد واحد.',
+  },
+  {
+    question: 'كيف أحجز أو أستفسر عن الأسعار؟',
+    answer: `اتصل بنا أو راسلنا على واتساب على الرقم ${SiteInfo.mobileNumber}، وخدمتنا متاحة على مدار 24 ساعة طوال أيام الأسبوع.`,
+  },
+]
 
 export const ServicesList = [
   {
@@ -102,7 +128,7 @@ export const ServicesList = [
   {
     id: 5,
     link: '/services/خدمة-ضيافة-رجالى',
-    title: 'خدمة ضيافة رجالى',
+    title: 'خدمة ضيافة رجالي',
     image: '/images/services/خدمة ضيافة رجالى/خدمة ضيافة رجالى_.jpeg',
     description:
       'نتميز بتقديم خدمة ضيافة رجالية محترفة لجميع المناسبات والدواوين. صبابين قهوة بزي موحد وأدوات تقديم فاخرة، لضمان كرم الضيافة العربية الأصيلة وراحة ضيوفكم. خدمة مميزة تشرفكم أمام الحضور.',
@@ -132,7 +158,7 @@ export const ServicesList = [
   {
     id: 8,
     link: '/services/تأجير-كنب-امريكي',
-    title: 'تأجير كنب امريكي',
+    title: 'تأجير كنب أمريكي',
     image: '/images/services/تأجير كنب امريكى/تاجير كنب امريكى_.png',
     description:
       'أطقم كنب أمريكي مريحة وعصرية لتجهيز الصالات وأماكن الاستقبال VIP. تتميز بالأناقة والجودة العالية لتوفير أقصى درجات الراحة لضيوفكم في المؤتمرات واللقاءات الهامة وحفلات الاستقبال.',
@@ -142,7 +168,7 @@ export const ServicesList = [
   {
     id: 9,
     link: '/services/خدمة-فالية-باركن',
-    title: 'تأجير فاليةاو باركن ',
+    title: 'تأجير فاليه باركن',
     image: '/images/services/خدمة فالية باركن/خدمة فالية باركن_.jpeg',
     description:
       'خدمة إيقاف السيارات (فاليه باركن) لتنظيم دخول وخروج سيارات الضيوف بكل انسيابية وأمان. سائقون محترفون لضمان راحة البال وتجنب الازدحام أمام مقر المناسبات. خدمة راقية تليق بضيوفكم.',
@@ -152,7 +178,7 @@ export const ServicesList = [
   {
     id: 10,
     link: '/services/تأجير-كراسي-vip',
-    title: 'تأجير كراسي vip',
+    title: 'تأجير كراسي VIP',
     image: '/images/services/تأجير كراسي شفافة/تأجير كراسي شفافة_.png',
     description:
       'كراسي VIP فخمة مخصصة لكبار الشخصيات والمناسبات الرسمية. تصاميم مميزة ومقاعد مريحة تليق بمقام ضيوفكم، مع إمكانية التنسيق مع ديكور المكان بشكل كامل لإظهار الحفل بأبهى صورة.',
@@ -172,10 +198,10 @@ export const ServicesList = [
   {
     id: 12,
     link: '/services/تأجير-زينة-اعراس',
-    title: 'تأجير زينة اعراس',
+    title: 'تأجير زينة أعراس',
     image: '/images/services/تأجير زينة/تأجير زينة بالكويت.png',
     description:
-      'نضفي لمسة ساحرة على مناسباتكم من خلال خدمة تأجير زينة المنازل والحدائق. أحدث تشكيلات الإضاءة والزينة المعلقة التي تحول المكان إلى لوحة فنية مبهرة، مناسبة للأفراح والأعياد وحفلات الاستقبال. تركيب احترافي وآمن.',
+      'تأجير زينة أعراس متكاملة في الكويت: ممرات العروس، إضاءة القاعات والخيام، الورود والأقواس وخلفيات التصوير. نصمم زينة العرس حسب ألوان الحفل وطابع المكان، مع تركيب احترافي وآمن قبل موعد الزفاف وإزالة بعد انتهائه.',
     date: '29 Jan, 2025',
     commentsCount: 4,
   },
@@ -201,51 +227,17 @@ export const ServicesList = [
   },
 ]
 
-export const MapShareLinks = [
-  {
-    id: 1,
-    title: 'Google',
-    url: 'https://google.com',
-    image: '/images/google_map_white_small.webp',
-  },
-  {
-    id: 2,
-    title: 'Waze',
-    url: 'https://waze.com',
-    image: '/images/waze_white_small.webp',
-  },
-  {
-    id: 3,
-    title: 'Moovit',
-    url: 'https://moovit.com',
-    image: '/images/moovit_white_small.webp',
-  },
-]
+// TODO: ضع روابط الموقع الفعلي للشركة (Google Maps / Waze / Moovit) هنا.
+// الروابط العامة للصفحات الرئيسية أُزيلت لأنها لا تشير إلى موقع الشركة.
+export const MapShareLinks = []
 
+// أضف حسابات فيسبوك / سناب شات / تيك توك الفعلية هنا عند توفرها.
 export const SocialShareLinks = [
-  {
-    id: 1,
-    title: 'Facebook',
-    url: 'https://www.facebook.com/',
-    icon: faFacebookF,
-  },
-  {
-    id: 2,
-    title: 'Twitter',
-    url: 'https://www.snapchat.com/',
-    icon: faSnapchatSquare,
-  },
   {
     id: 3,
     title: 'Instagram',
     url: 'https://www.instagram.com/afrah_alamyr122/?igshid=NGExMmI2YTkyZg%3D%3D',
     icon: faInstagram,
-  },
-  {
-    id: 4,
-    title: 'Tiktok',
-    url: 'https://www.tiktok.com/',
-    icon: faTiktok,
   },
 ]
 
@@ -260,7 +252,7 @@ export const ContactInfo = [
   {
     id: 2,
     name: 'الهاتف',
-    href: `tel:${SiteInfo.mobileNumber}`,
+    href: `${SiteInfo.telHref}`,
     icon: faPhone,
     text: `${SiteInfo.mobileNumber}`,
   },

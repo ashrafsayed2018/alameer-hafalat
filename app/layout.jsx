@@ -42,15 +42,27 @@ export default async function RootLayout({ children }) {
   const pathname = headersList.get('x-pathname') || headersList.get('x-invoke-path') || ''
   const isAdmin = pathname.startsWith('/admin')
 
-  const telephone = SiteInfo.mobileNumber ? String(SiteInfo.mobileNumber).trim() : null
-
   const orgJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: SiteInfo.title,
+    '@type': 'LocalBusiness',
+    '@id': `${SITE_URL}/#business`,
+    name: SiteInfo.name,
+    alternateName: SiteInfo.title,
+    description: SiteInfo.description.replace(/^-\s*/, ''),
     url: SITE_URL,
-    ...(telephone ? { telephone } : {}),
-    logo: new URL('/icon.ico', SITE_URL).toString(),
+    telephone: '+96596650623',
+    image: new URL(SiteInfo.heroImage, SITE_URL).toString(),
+    logo: new URL('/images/logo.png', SITE_URL).toString(),
+    priceRange: '$$',
+    address: { '@type': 'PostalAddress', addressCountry: 'KW' },
+    areaServed: { '@type': 'Country', name: 'Kuwait' },
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: '00:00',
+      closes: '23:59',
+    },
+    sameAs: [SiteInfo.instagramUrl],
   }
 
   return (

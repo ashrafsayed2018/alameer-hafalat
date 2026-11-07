@@ -319,7 +319,7 @@ export default async function ArticlePage({ params }) {
 
             <div className='mt-6 flex flex-wrap gap-3'>
               <a
-                href={`tel:${SiteInfo.mobileNumber}`}
+                href={`${SiteInfo.telHref}`}
                 className='inline-flex items-center justify-center rounded-xl px-5 py-3 font-bold bg-[#00524e] text-white hover:bg-[#003f3c] transition-colors'
               >
                 اتصل الآن
@@ -422,7 +422,7 @@ export default async function ArticlePage({ params }) {
                 </p>
                 <div className='mt-5 grid grid-cols-1 gap-3'>
                   <a
-                    href={`tel:${SiteInfo.mobileNumber}`}
+                    href={`${SiteInfo.telHref}`}
                     className='w-full inline-flex items-center justify-center rounded-xl px-5 py-3 font-bold bg-[#00524e] text-white hover:bg-[#003f3c] transition-colors'
                   >
                     اتصال

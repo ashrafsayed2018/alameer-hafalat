@@ -94,12 +94,40 @@ export default async function ServicePage({ params }) {
     notFound()
   }
 
+  const serviceUrl = toAbsoluteUrl(service.link)
+  const serviceJsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: service.title,
+      serviceType: service.title,
+      description: service.description,
+      url: serviceUrl,
+      image: toAbsoluteUrl(service.image),
+      areaServed: { '@type': 'Country', name: 'Kuwait' },
+      provider: { '@id': `${SITE_URL}/#business` },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: toAbsoluteUrl('/') },
+        { '@type': 'ListItem', position: 2, name: 'خدمات', item: toAbsoluteUrl('/services') },
+        { '@type': 'ListItem', position: 3, name: service.title, item: serviceUrl },
+      ],
+    },
+  ]
+
   const relatedArticles = articles
     .filter((article) => article?.title && article?.service === service.title)
     .sort((a, b) => parseDate(b.created_at) - parseDate(a.created_at))
 
   return (
     <div className='mt-28 mb-20'>
+      <script
+        type='application/ld+json'
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+      />
       <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10'>
         <section className='overflow-hidden rounded-[32px] border border-[#00524e]/10 bg-white shadow-[0_20px_60px_-30px_rgba(0,82,78,0.35)]'>
           <div className='grid lg:grid-cols-[1.1fr_0.9fr]'>
@@ -113,7 +141,7 @@ export default async function ServicePage({ params }) {
                 ))}
               </div>
               <div className='mt-8 grid gap-4 sm:grid-cols-2'>
-                <a href={`tel:${SiteInfo.mobileNumber}`} className='inline-flex items-center justify-center rounded-2xl bg-[#00524e] px-6 py-4 text-base font-bold text-white transition hover:bg-[#003f3c]'>اتصل الآن</a>
+                <a href={`${SiteInfo.telHref}`} className='inline-flex items-center justify-center rounded-2xl bg-[#00524e] px-6 py-4 text-base font-bold text-white transition hover:bg-[#003f3c]'>اتصل الآن</a>
                 <a href={`https://wa.me/${SiteInfo.whatsappNumber}`} target='_blank' rel='noopener noreferrer' className='inline-flex items-center justify-center rounded-2xl bg-[#25D366] px-6 py-4 text-base font-bold text-white transition hover:bg-[#20bd5a]'>واتساب</a>
               </div>
               <div className='mt-8 grid gap-4 sm:grid-cols-3'>
@@ -202,7 +230,7 @@ export default async function ServicePage({ params }) {
                   </div>
                   <div className='flex items-center justify-center gap-8 bg-[#00524e] py-3 text-white'>
                     <a
-                      href={`tel:${SiteInfo.mobileNumber}`}
+                      href={`${SiteInfo.telHref}`}
                       className='flex items-center gap-2 transition-colors hover:text-amber-400'
                     >
                       <FontAwesomeIcon icon={faPhone} className='h-5 w-5' />

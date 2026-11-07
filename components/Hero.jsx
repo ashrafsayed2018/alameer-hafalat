@@ -23,7 +23,7 @@ function Hero() {
             className={`absolute bottom-4 left-[50%] translate-x-[-50%] ${openSans.className}`}
           >
             <Button
-              href={`tel:${SiteInfo.mobileNumber}`}
+              href={`${SiteInfo.telHref}`}
               text={'اتصل بنا'}
               styles={
                 'themeBgColor hoverBgColor text-white rounded-xl p-2 w-28 block mx-auto flex items-center justify-center gap-3'

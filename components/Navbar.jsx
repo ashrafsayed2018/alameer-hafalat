@@ -62,9 +62,9 @@ function Navbar() {
             />
           </div>
           <div className="siteName">
-            <h1 className="text-sm md:text-xl lg:text-[22px] text-white font-extrabold tracking-wider">
+            <p className="text-sm md:text-xl lg:text-[22px] text-white font-extrabold tracking-wider">
               {SiteInfo.name}
-            </h1>
+            </p>
           </div>
         </div>
         {/* manu */}

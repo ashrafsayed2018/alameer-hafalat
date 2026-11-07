@@ -111,7 +111,7 @@ export default function BlogClient({ articles }) {
               {/* Card Footer */}
               <div className='bg-[#00524e] py-3 flex justify-center items-center gap-8 text-white'>
                 <a
-                  href={`tel:${SiteInfo.mobileNumber}`}
+                  href={`${SiteInfo.telHref}`}
                   className='flex items-center gap-2 hover:text-amber-400 transition-colors'
                 >
                   <FontAwesomeIcon icon={faPhone} className='h-5 w-5' />

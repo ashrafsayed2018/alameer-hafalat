@@ -80,7 +80,7 @@ export default async function AreaPage({ params }) {
                 ))}
               </div>
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                <a href={`tel:${SiteInfo.mobileNumber}`} className="inline-flex items-center justify-center rounded-2xl bg-[#00524e] px-6 py-4 text-base font-bold text-white transition hover:bg-[#003f3c]">
+                <a href={`${SiteInfo.telHref}`} className="inline-flex items-center justify-center rounded-2xl bg-[#00524e] px-6 py-4 text-base font-bold text-white transition hover:bg-[#003f3c]">
                   اتصل الآن
                 </a>
                 <a href={`https://wa.me/${SiteInfo.whatsappNumber}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-2xl bg-[#25D366] px-6 py-4 text-base font-bold text-white transition hover:bg-[#20bd5a]">
@@ -187,7 +187,7 @@ export default async function AreaPage({ params }) {
           <h2 className="text-2xl md:text-3xl font-extrabold">احجز الآن في {area.ar}</h2>
           <p className="mt-3 text-white/80 text-lg">تواصل معنا لتجهيز مناسبتك باحترافية</p>
           <div className="mt-6 flex flex-wrap justify-center gap-4">
-            <a href={`tel:${SiteInfo.mobileNumber}`} className="inline-flex items-center gap-2 rounded-2xl bg-white px-8 py-3 text-base font-bold text-[#00524e] transition hover:bg-gray-100">
+            <a href={`${SiteInfo.telHref}`} className="inline-flex items-center gap-2 rounded-2xl bg-white px-8 py-3 text-base font-bold text-[#00524e] transition hover:bg-gray-100">
               {SiteInfo.mobileNumber}
             </a>
             <a href={`https://wa.me/${SiteInfo.whatsappNumber}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-2xl bg-[#25D366] px-8 py-3 text-base font-bold text-white transition hover:bg-[#20bd5a]">

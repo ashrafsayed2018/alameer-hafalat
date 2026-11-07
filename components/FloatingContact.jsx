@@ -20,7 +20,7 @@ const FloatingContact = () => {
 
       {/* Phone Button */}
       <a
-        href={`tel:${SiteInfo.mobileNumber}`}
+        href={`${SiteInfo.telHref}`}
         aria-label="اتصال هاتفي"
         className="w-12 h-12 md:w-14 md:h-14 themeBgColor rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform"
       >

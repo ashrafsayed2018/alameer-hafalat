@@ -45,7 +45,7 @@ export default function GalleryPicker({ onSelect, onClose }) {
     for (const original of files) {
       const file = await compressImage(original)
       const name = randomFileName(file)
-      const { error } = await supabase.storage.from('gallery').upload(name, file, { contentType: file.type, upsert: false })
+      const { error } = await supabase.storage.from('gallery').upload(name, file, { contentType: file.type, upsert: false, cacheControl: '31536000' })
       if (!error) {
         const { data: { publicUrl } } = supabase.storage.from('gallery').getPublicUrl(name)
         uploaded.push({ name, url: publicUrl })

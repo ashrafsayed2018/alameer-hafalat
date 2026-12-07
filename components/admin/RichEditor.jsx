@@ -15,7 +15,7 @@ async function uploadEditorImage(blobInfo) {
   const supabase = createClient()
   const { error } = await supabase.storage
     .from('gallery')
-    .upload(name, file, { contentType: file.type, upsert: false })
+    .upload(name, file, { contentType: file.type, upsert: false, cacheControl: '31536000' })
   if (error) throw new Error(error.message)
   return supabase.storage.from('gallery').getPublicUrl(name).data.publicUrl
 }

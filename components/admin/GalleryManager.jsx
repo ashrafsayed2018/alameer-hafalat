@@ -28,7 +28,7 @@ export default function GalleryManager({ initialImages }) {
       const name = randomFileName(file)
       const { error: uploadError } = await supabase.storage
         .from('gallery')
-        .upload(name, file, { contentType: file.type, upsert: false })
+        .upload(name, file, { contentType: file.type, upsert: false, cacheControl: '31536000' })
 
       if (uploadError) {
         setError(`فشل رفع: ${file.name} — ${uploadError.message}`)

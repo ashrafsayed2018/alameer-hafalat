@@ -1,28 +1,27 @@
-export const dynamic = 'force-dynamic' // Ensures it's always dynamic
+export const revalidate = 3600
 
 import { articles } from '../../articles.js'
 import { getAllAreaSlugs } from '../../areas.js'
 import { ServicesList } from '../../data.js'
 import { tags } from '../../tags.js'
-import { createClient } from '../../../lib/supabase/server'
+import { getPostList } from '../../../lib/posts'
 
 const SITE_URL = 'https://alameer-hafalat.com'
 
+// Returns null for unknown dates so lastmod is omitted instead of changing on every request
 const toIso = (dateStr) => {
-  if (!dateStr) return new Date().toISOString()
+  if (!dateStr) return null
+  const str = String(dateStr)
 
-  const normalized = String(dateStr).replace(
+  const dmy = str.match(/^(\d{2})-(\d{2})-(\d{4})$/)
+  if (dmy) return new Date(`${dmy[3]}-${dmy[2]}-${dmy[1]}T00:00:00Z`).toISOString()
+
+  const normalized = str.replace(
     /(\d{4}-\d{2}-\d{2})T(\d{2})-(\d{2})-(\d{2})-(\d{3})Z/,
     '$1T$2:$3:$4.$5Z'
   )
-
   const parsed = new Date(normalized)
-  if (!isNaN(parsed.getTime())) return parsed.toISOString()
-
-  const fallback = new Date(dateStr)
-  if (!isNaN(fallback.getTime())) return fallback.toISOString()
-
-  return new Date().toISOString()
+  return isNaN(parsed.getTime()) ? null : parsed.toISOString()
 }
 
 const escapeXml = (value) =>
@@ -49,25 +48,15 @@ const toUrl = (path) =>
 
 const urlEntry = ({ path, lastmod, priority }) => `
   <url>
-    <loc>${escapeXml(toUrl(path))}</loc>
-    <lastmod>${lastmod || new Date().toISOString()}</lastmod>
+    <loc>${escapeXml(toUrl(path))}</loc>${
+      lastmod ? `
+    <lastmod>${lastmod}</lastmod>` : ''
+    }
     <priority>${priority.toFixed(2)}</priority>
   </url>`
 
-const getDbPosts = async () => {
-  try {
-    const supabase = await createClient()
-    const { data } = await supabase
-      .from('posts')
-      .select('slug, post_date, created_at, updated_at')
-    return (data || []).filter((p) => p.slug)
-  } catch {
-    return []
-  }
-}
-
 export async function GET() {
-  const dbPosts = await getDbPosts()
+  const dbPosts = (await getPostList()).filter((p) => p.slug)
 
   const staticEntries = [
     { path: '', priority: 1.0 },

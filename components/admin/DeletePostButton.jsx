@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { revalidatePosts } from '../../app/admin/actions'
 import { createClient } from '../../lib/supabase/client'
 
 export default function DeletePostButton({ postId }) {
@@ -17,7 +18,7 @@ export default function DeletePostButton({ postId }) {
     // Delete image from storage if exists
     const { data: post } = await supabase
       .from('posts')
-      .select('image_url')
+      .select('image_url, slug')
       .eq('id', postId)
       .single()
 
@@ -27,6 +28,7 @@ export default function DeletePostButton({ postId }) {
     }
 
     await supabase.from('posts').delete().eq('id', postId)
+    await revalidatePosts(post?.slug)
     setLoading(false)
     router.refresh()
   }

@@ -1,3 +1,4 @@
+import { getDuplicateTarget } from './duplicates.mjs'
 import { ServicesList, SiteInfo } from './data'
 
 const normalizeText = (value = '') =>
@@ -6055,7 +6056,10 @@ const articleEntries = [
   },
 ]
 
-export const articles = articleEntries.map((article) => ({
+export const articles = articleEntries.filter(
+  // Merged duplicates are 301-redirected by proxy.js, so keep them out of listings
+  (article) => !getDuplicateTarget(article.slug),
+).map((article) => ({
   ...article,
   title: PHONE_NUMBER_TITLE_OVERRIDES.has(normalizeText(article.title))
     ? appendPhoneNumberToTitle(article.title)

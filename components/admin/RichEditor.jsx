@@ -2,6 +2,23 @@
 
 import { useRef } from 'react'
 import { Editor } from '@tinymce/tinymce-react'
+import { compressImage, randomFileName } from '../../lib/compressImage'
+import { createClient } from '../../lib/supabase/client'
+
+// Pasted/dropped images go to the gallery bucket instead of being embedded
+// as base64 inside the post HTML (which bloated every posts query).
+async function uploadEditorImage(blobInfo) {
+  const blob = blobInfo.blob()
+  const original = new File([blob], blobInfo.filename() || 'image', { type: blob.type })
+  const file = await compressImage(original)
+  const name = randomFileName(file)
+  const supabase = createClient()
+  const { error } = await supabase.storage
+    .from('gallery')
+    .upload(name, file, { contentType: file.type, upsert: false })
+  if (error) throw new Error(error.message)
+  return supabase.storage.from('gallery').getPublicUrl(name).data.publicUrl
+}
 
 export default function RichEditor({ value, onChange }) {
   const editorRef = useRef(null)
@@ -30,6 +47,9 @@ export default function RichEditor({ value, onChange }) {
             line-height: 1.8;
           }
         `,
+        images_upload_handler: uploadEditorImage,
+        automatic_uploads: true,
+        paste_data_images: true,
         branding: false,
         promotion: false,
         resize: true,

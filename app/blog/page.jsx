@@ -1,20 +1,11 @@
 import { articles as staticArticles } from '../articles'
-import { createClient } from '../../lib/supabase/server'
+import { getPostList } from '../../lib/posts'
 import BlogClient from './BlogClient'
 
-export const revalidate = 60
+export const revalidate = 3600
 
 export default async function BlogPage() {
-  // Fetch Supabase posts
-  let dbPosts = []
-  try {
-    const supabase = await createClient()
-    const { data } = await supabase
-      .from('posts')
-      .select('id, title, slug, excerpt, image_url, post_date, created_at')
-      .order('created_at', { ascending: false })
-    dbPosts = data || []
-  } catch {}
+  const dbPosts = await getPostList()
 
   // Map DB posts to same shape as static articles
   const dbArticles = dbPosts.map((p) => ({

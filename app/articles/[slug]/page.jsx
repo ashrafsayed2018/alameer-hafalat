@@ -1,7 +1,15 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
+import { getPost, getPostList } from '../../../lib/posts'
 import { SiteInfo } from '../../data'
+
+// Static/ISR: regenerated at most hourly, or on demand when a post is saved
+export const revalidate = 3600
+
+export function generateStaticParams() {
+  return []
+}
 
 // ─── Config ───────────────────────────────────────────────────────────────────
 const PHONE = `+${SiteInfo.mobileNumber}`
@@ -73,49 +81,44 @@ const generateSlug = (title = '') =>
     .replace(/-+/g, '-')
     .replace(/^-|-$/g, '')
 
-const getArticles = async () => {
+const mapDbPost = (p) => ({
+  slug: p.slug || generateSlug(p.title),
+  id: p.id,
+  title: p.title,
+  excerpt: p.excerpt,
+  content: p.content,
+  image: p.image_url || '',
+  created_at: p.post_date || p.created_at,
+})
+
+// Lightweight list for related articles (no HTML content)
+const getArticleList = async () => {
   const { articles: staticArticles } = await import('../../articles.js')
+  const dbPosts = await getPostList()
+  return [...dbPosts.map(mapDbPost), ...staticArticles]
+}
 
-  try {
-    const { createClient } = await import('../../../lib/supabase/server')
-    const supabase = await createClient()
-    const { data: dbPosts } = await supabase
-      .from('posts')
-      .select('id, title, slug, excerpt, content, image_url, post_date, created_at')
-      .order('created_at', { ascending: false })
+// Fetches only the requested article, with content
+const findArticle = async (decodedSlug) => {
+  const target = canonicalizeSlug(decodedSlug)
 
-    if (dbPosts && dbPosts.length > 0) {
-      // Backfill missing slugs in memory and persist to DB
-      const updates = dbPosts.filter((p) => !p.slug)
-      if (updates.length > 0) {
-        await Promise.all(
-          updates.map((p) =>
-            supabase
-              .from('posts')
-              .update({ slug: generateSlug(p.title) })
-              .eq('id', p.id)
-          )
-        )
-        // Apply generated slugs to in-memory objects
-        updates.forEach((p) => { p.slug = generateSlug(p.title) })
-      }
+  const direct = await getPost(decodedSlug)
+  if (direct) return mapDbPost(direct)
 
-      const mapped = dbPosts.map((p) => ({
-        slug: p.slug,
-        id: p.id,
-        title: p.title,
-        excerpt: p.excerpt,
-        content: p.content,
-        image: p.image_url || '',
-        created_at: p.post_date || p.created_at,
-      }))
-      return [...mapped, ...staticArticles]
-    }
-  } catch (e) {
-    // fall through to static articles
+  const dbMatch = (await getPostList()).find(
+    (p) => p.slug && canonicalizeSlug(p.slug) === target,
+  )
+  if (dbMatch) {
+    const full = await getPost(dbMatch.slug)
+    if (full) return mapDbPost(full)
   }
 
-  return staticArticles
+  const { articles: staticArticles } = await import('../../articles.js')
+  return (
+    staticArticles.find((a) => canonicalizeSlug(a.slug) === target) ||
+    staticArticles.find((a) => a.id === decodedSlug) ||
+    null
+  )
 }
 
 const normalizeSlug = (value = '') => {
@@ -174,10 +177,7 @@ export async function generateMetadata({ params }) {
   const decodedSlug = normalizeSlug(slug)
 
   try {
-    const articles = await getArticles()
-    const article = articles.find(
-      (a) => canonicalizeSlug(a.slug) === canonicalizeSlug(decodedSlug),
-    )
+    const article = await findArticle(decodedSlug)
 
     if (!article) {
       return {
@@ -236,11 +236,8 @@ export default async function ArticlePage({ params }) {
   let article
 
   try {
-    const articles = await getArticles()
     // Match by slug first, then fall back to id (UUID)
-    article = articles.find(
-      (a) => canonicalizeSlug(a.slug) === canonicalizeSlug(decodedSlug),
-    ) || articles.find((a) => a.id === decodedSlug)
+    article = await findArticle(decodedSlug)
   } catch (error) {
     console.error('Error loading articles:', error)
     return <div>Article could not be loaded.</div>
@@ -276,7 +273,7 @@ export default async function ArticlePage({ params }) {
   const shareTitle = encodeURIComponent(article.title)
   const whatsappShareUrl = `https://wa.me/?text=${canonical}`
 
-  const relatedArticles = (await getArticles())
+  const relatedArticles = (await getArticleList())
     .filter(
       (a) =>
         a && a.slug && normalizeSlug(a.slug) !== normalizeSlug(article.slug),

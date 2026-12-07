@@ -52,6 +52,12 @@ const parseDate = (dateStr) => {
   return 0
 }
 
+export function generateStaticParams() {
+  return ServicesList.map((s) => ({
+    slug: encodeURIComponent(String(s.link || '').split('/').pop() || ''),
+  }))
+}
+
 export async function generateMetadata({ params }) {
   const { slug } = await params
   const service = getServiceBySlug(slug)

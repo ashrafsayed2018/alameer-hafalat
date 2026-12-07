@@ -8,6 +8,10 @@ import { articles } from '../../articles'
 import { ServicesList, SiteInfo } from '../../data'
 import { tags } from '../../tags'
 
+export function generateStaticParams() {
+  return tags.map((t) => ({ tag: encodeURIComponent(t.slug) }))
+}
+
 export async function generateMetadata({ params }) {
   const { tag: tagSlug } = await params
   const decodedSlug = decodeURIComponent(tagSlug)

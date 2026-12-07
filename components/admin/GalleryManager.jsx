@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useRef } from 'react'
+import { compressImage, randomFileName } from '../../lib/compressImage'
 import { createClient } from '../../lib/supabase/client'
 
 export default function GalleryManager({ initialImages }) {
@@ -22,9 +23,9 @@ export default function GalleryManager({ initialImages }) {
     const supabase = createClient()
     const uploaded = []
 
-    for (const file of files) {
-      const ext = file.name.split('.').pop()
-      const name = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`
+    for (const original of files) {
+      const file = await compressImage(original)
+      const name = randomFileName(file)
       const { error: uploadError } = await supabase.storage
         .from('gallery')
         .upload(name, file, { contentType: file.type, upsert: false })

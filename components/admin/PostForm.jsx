@@ -1,5 +1,6 @@
 'use client'
 
+import { revalidatePosts } from '../../app/admin/actions'
 import { useState, useEffect } from 'react'
 import dynamic from 'next/dynamic'
 import { useRouter } from 'next/navigation'
@@ -104,6 +105,11 @@ export default function PostForm({ post }) {
       await supabase.from('post_tags').insert(
         selectedTagIds.map(tag_id => ({ post_id: postId, tag_id }))
       )
+    }
+
+    await revalidatePosts(payload.slug)
+    if (isEdit && post?.slug && post.slug !== payload.slug) {
+      await revalidatePosts(post.slug)
     }
 
     router.push('/admin/posts')

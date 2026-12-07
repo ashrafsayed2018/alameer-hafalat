@@ -1,20 +1,8 @@
 import '@fortawesome/fontawesome-svg-core/styles.css'
-import dynamic from 'next/dynamic'
 import { Open_Sans } from 'next/font/google'
-import { Suspense } from 'react'
-import { headers } from 'next/headers'
-import { AppProvider } from '../context'
+import SiteChrome from '../components/SiteChrome'
 import { SiteInfo } from './data'
 import './globals.css'
-import Loading from './loading'
-
-const Navbar = dynamic(() => import('../components/Navbar'), { suspense: true })
-const MenuDropDown = dynamic(() => import('../components/dropdowns/MenuDropDown'), { suspense: true })
-const MapDropDown = dynamic(() => import('../components/dropdowns/MapDropDown'), { suspense: true })
-const ShareDropDown = dynamic(() => import('../components/dropdowns/ShareDropDown'), { suspense: true })
-const ContactDropDown = dynamic(() => import('../components/dropdowns/ContactDropDown'), { suspense: true })
-const Footer = dynamic(() => import('../components/Footer'), { suspense: true })
-const FloatingContactWrapper = dynamic(() => import('../components/FloatingContactWrapper'), { suspense: true })
 
 const openSans = Open_Sans({ subsets: ['latin'] })
 
@@ -37,11 +25,7 @@ export const metadata = {
   },
 }
 
-export default async function RootLayout({ children }) {
-  const headersList = await headers()
-  const pathname = headersList.get('x-pathname') || headersList.get('x-invoke-path') || ''
-  const isAdmin = pathname.startsWith('/admin')
-
+export default function RootLayout({ children }) {
   const orgJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
@@ -67,29 +51,12 @@ export default async function RootLayout({ children }) {
 
   return (
     <html lang="ar" dir="rtl">
-      <body className={`${openSans.className} ${isAdmin ? 'bg-gray-100' : 'bg-[#f8f4f4]'}`}>
-        {!isAdmin && (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
-          />
-        )}
-        {isAdmin ? (
-          children
-        ) : (
-          <AppProvider>
-            <Suspense fallback={<Loading />}>
-              <MenuDropDown />
-              <MapDropDown />
-              <ShareDropDown />
-              <ContactDropDown />
-              <Navbar />
-              <main className="min-h-screen">{children}</main>
-              <Footer />
-              <FloatingContactWrapper />
-            </Suspense>
-          </AppProvider>
-        )}
+      <body className={`${openSans.className} bg-[#f8f4f4]`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+        />
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   )

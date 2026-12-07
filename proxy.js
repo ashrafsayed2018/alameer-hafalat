@@ -1,17 +1,20 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse } from 'next/server'
+import { getDuplicateTarget } from './app/duplicates.mjs'
 
 export async function proxy(request) {
   const { pathname } = request.nextUrl
 
-  // Pass pathname as header so root layout can detect /admin routes
-  const requestHeaders = new Headers(request.headers)
-  requestHeaders.set('x-pathname', pathname)
+  // Merged duplicate articles: permanent redirect, no database call
+  if (pathname.startsWith('/articles/')) {
+    const target = getDuplicateTarget(pathname.slice('/articles/'.length))
+    if (!target) return NextResponse.next()
+    const url = request.nextUrl.clone()
+    url.pathname = `/articles/${encodeURIComponent(target)}`
+    return NextResponse.redirect(url, 308)
+  }
 
-  let supabaseResponse = NextResponse.next({
-    request: { headers: requestHeaders },
-  })
-  supabaseResponse.headers.set('x-pathname', pathname)
+  let supabaseResponse = NextResponse.next({ request })
 
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL,
@@ -23,10 +26,7 @@ export async function proxy(request) {
         },
         setAll(cookiesToSet) {
           cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value))
-          supabaseResponse = NextResponse.next({
-            request: { headers: requestHeaders },
-          })
-          supabaseResponse.headers.set('x-pathname', pathname)
+          supabaseResponse = NextResponse.next({ request })
           cookiesToSet.forEach(({ name, value, options }) =>
             supabaseResponse.cookies.set(name, value, options)
           )
@@ -60,8 +60,8 @@ export async function proxy(request) {
   return supabaseResponse
 }
 
+// Auth checks only run on /admin; /articles only for duplicate redirects.
+// Public pages never hit Supabase here.
 export const config = {
-  matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|icon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|css|js|woff2?|ttf|eot)).*)',
-  ],
+  matcher: ['/admin/:path*', '/articles/:path*'],
 }

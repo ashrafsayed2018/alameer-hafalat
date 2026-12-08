@@ -4,12 +4,10 @@ import { notFound, redirect } from 'next/navigation'
 import { getPost, getPostList } from '../../../lib/posts'
 import { SiteInfo } from '../../data'
 
-// Static/ISR: regenerated at most hourly, or on demand when a post is saved
-export const revalidate = 3600
-
-export function generateStaticParams() {
-  return []
-}
+// Rendered on each request. Vercel breaks static/ISR pages whose URL has Arabic
+// characters (prerendered paths 404, ISR fails with "Invalid character in header
+// content [x-next-cache-tags]" → 500). Supabase reads stay cached in lib/posts.js.
+export const dynamic = 'force-dynamic'
 
 // ─── Config ───────────────────────────────────────────────────────────────────
 const PHONE = `+${SiteInfo.mobileNumber}`

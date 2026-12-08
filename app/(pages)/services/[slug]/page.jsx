@@ -52,11 +52,10 @@ const parseDate = (dateStr) => {
   return 0
 }
 
-export function generateStaticParams() {
-  return ServicesList.map((s) => ({
-    slug: encodeURIComponent(String(s.link || '').split('/').pop() || ''),
-  }))
-}
+// Rendered on each request. Vercel breaks static/ISR pages whose URL has Arabic
+// characters (prerendered paths 404, ISR fails with "Invalid character in header
+// content [x-next-cache-tags]" → 500). Supabase reads stay cached in lib/posts.js.
+export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({ params }) {
   const { slug } = await params

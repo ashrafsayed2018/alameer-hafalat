@@ -7,9 +7,10 @@ const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
   (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'https://alameer-hafalat.com')
 
-export async function generateStaticParams() {
-  return getAllAreaSlugs().map((slug) => ({ slug: encodeURIComponent(slug) }))
-}
+// Rendered on each request. Vercel breaks static/ISR pages whose URL has Arabic
+// characters (prerendered paths 404, ISR fails with "Invalid character in header
+// content [x-next-cache-tags]" → 500). Supabase reads stay cached in lib/posts.js.
+export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({ params }) {
   const { slug } = await params

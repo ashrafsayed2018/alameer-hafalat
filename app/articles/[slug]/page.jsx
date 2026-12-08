@@ -1,16 +1,13 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
-import { getPost, getPostList } from '../../../lib/posts'
+import { getPost, getPostList, getRecentPosts } from '../../../lib/posts'
 import { decodeSlug } from '../../../lib/slug'
 import { SiteInfo } from '../../data'
 
-// Static/ISR: regenerated at most hourly, or on demand when a post is saved
-export const revalidate = 3600
-
-export function generateStaticParams() {
-  return []
-}
+// Rendered per request: Vercel's ISR cache fails on Arabic paths (500).
+// Each view fetches one post plus a few recent cards, not the whole table.
+export const dynamic = 'force-dynamic'
 
 // ─── Config ───────────────────────────────────────────────────────────────────
 const PHONE = `+${SiteInfo.mobileNumber}`
@@ -95,16 +92,24 @@ const mapDbPost = (p) => ({
 // Lightweight list for related articles (no HTML content)
 const getArticleList = async () => {
   const { articles: staticArticles } = await import('../../articles.js')
-  const dbPosts = await getPostList()
+  const dbPosts = await getRecentPosts(8)
   return [...dbPosts.map(mapDbPost), ...staticArticles]
 }
 
-// Fetches only the requested article, with content
+// Fetches only the requested article, with content.
+// Order keeps Supabase traffic minimal: one exact lookup, then the bundled
+// static articles, and the (card-only) post list only as a last resort.
 const findArticle = async (decodedSlug) => {
   const target = canonicalizeSlug(decodedSlug)
 
   const direct = await getPost(decodedSlug)
   if (direct) return mapDbPost(direct)
+
+  const { articles: staticArticles } = await import('../../articles.js')
+  const staticMatch =
+    staticArticles.find((a) => canonicalizeSlug(a.slug) === target) ||
+    staticArticles.find((a) => a.id === decodedSlug)
+  if (staticMatch) return staticMatch
 
   const dbMatch = (await getPostList()).find(
     (p) => p.slug && canonicalizeSlug(p.slug) === target,
@@ -114,12 +119,7 @@ const findArticle = async (decodedSlug) => {
     if (full) return mapDbPost(full)
   }
 
-  const { articles: staticArticles } = await import('../../articles.js')
-  return (
-    staticArticles.find((a) => canonicalizeSlug(a.slug) === target) ||
-    staticArticles.find((a) => a.id === decodedSlug) ||
-    null
-  )
+  return null
 }
 
 const normalizeSlug = decodeSlug

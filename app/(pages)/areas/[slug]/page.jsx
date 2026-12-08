@@ -8,7 +8,7 @@ const SITE_URL =
   (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'https://alameer-hafalat.com')
 
 export async function generateStaticParams() {
-  return getAllAreaSlugs().map((slug) => ({ slug: encodeURIComponent(slug) }))
+  return getAllAreaSlugs().map((slug) => ({ slug }))
 }
 
 export async function generateMetadata({ params }) {

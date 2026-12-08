@@ -7,14 +7,15 @@ import { notFound } from 'next/navigation'
 import { articles } from '../../articles'
 import { ServicesList, SiteInfo } from '../../data'
 import { tags } from '../../tags'
+import { decodeSlug } from '../../../lib/slug'
 
 export function generateStaticParams() {
-  return tags.map((t) => ({ tag: encodeURIComponent(t.slug) }))
+  return tags.map((t) => ({ tag: t.slug }))
 }
 
 export async function generateMetadata({ params }) {
   const { tag: tagSlug } = await params
-  const decodedSlug = decodeURIComponent(tagSlug)
+  const decodedSlug = decodeSlug(tagSlug)
   const tag = tags.find((t) => t.slug === decodedSlug)
 
   if (!tag) {
@@ -41,7 +42,7 @@ const normalizeText = (value = '') =>
 
 export default async function TagPage({ params }) {
   const { tag: tagSlug } = await params
-  const decodedSlug = decodeURIComponent(tagSlug)
+  const decodedSlug = decodeSlug(tagSlug)
   const tag = tags.find((t) => t.slug === decodedSlug)
 
   if (!tag) {

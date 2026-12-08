@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { articles } from '../../../articles'
 import { ServicesList, SiteInfo } from '../../../data'
+import { decodeSlug } from '../../../../lib/slug'
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
@@ -15,15 +16,7 @@ const SITE_URL =
 
 const toAbsoluteUrl = (path) => new URL(String(path || ''), SITE_URL).toString()
 
-const normalizeSlug = (value = '') => {
-  const str = String(value)
-
-  try {
-    return decodeURIComponent(str).normalize('NFC').trim()
-  } catch {
-    return str.normalize('NFC').trim()
-  }
-}
+const normalizeSlug = decodeSlug
 
 const getServiceBySlug = (slug) => {
   const target = normalizeSlug(slug)
@@ -54,7 +47,7 @@ const parseDate = (dateStr) => {
 
 export function generateStaticParams() {
   return ServicesList.map((s) => ({
-    slug: encodeURIComponent(String(s.link || '').split('/').pop() || ''),
+    slug: String(s.link || '').split('/').pop() || '',
   }))
 }
 

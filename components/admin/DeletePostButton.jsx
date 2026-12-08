@@ -18,7 +18,7 @@ export default function DeletePostButton({ postId }) {
     // Delete image from storage if exists
     const { data: post } = await supabase
       .from('posts')
-      .select('image_url, slug')
+      .select('image_url')
       .eq('id', postId)
       .single()
 
@@ -28,7 +28,7 @@ export default function DeletePostButton({ postId }) {
     }
 
     await supabase.from('posts').delete().eq('id', postId)
-    await revalidatePosts(post?.slug)
+    await revalidatePosts()
     setLoading(false)
     router.refresh()
   }

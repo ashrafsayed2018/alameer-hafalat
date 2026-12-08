@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 import { getPost, getPostList } from '../../../lib/posts'
+import { decodeSlug } from '../../../lib/slug'
 import { SiteInfo } from '../../data'
 
 // Static/ISR: regenerated at most hourly, or on demand when a post is saved
@@ -121,15 +122,7 @@ const findArticle = async (decodedSlug) => {
   )
 }
 
-const normalizeSlug = (value = '') => {
-  const str = String(value)
-
-  try {
-    return decodeURIComponent(str).normalize('NFC').trim()
-  } catch {
-    return str.normalize('NFC').trim()
-  }
-}
+const normalizeSlug = decodeSlug
 
 const canonicalizeSlug = (value = '') =>
   normalizeSlug(value)

@@ -107,10 +107,7 @@ export default function PostForm({ post }) {
       )
     }
 
-    await revalidatePosts(payload.slug)
-    if (isEdit && post?.slug && post.slug !== payload.slug) {
-      await revalidatePosts(post.slug)
-    }
+    await revalidatePosts()
 
     router.push('/admin/posts')
     router.refresh()

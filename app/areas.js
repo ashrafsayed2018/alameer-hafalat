@@ -1,3 +1,5 @@
+import { decodeSlug } from '../lib/slug'
+
 export const governorates = [
   {
     id: 'capital',
@@ -110,7 +112,7 @@ export const governorates = [
 ]
 
 export function getAreaBySlug(areaSlug) {
-  const decoded = decodeURIComponent(areaSlug).normalize('NFC').trim()
+  const decoded = decodeSlug(areaSlug)
   for (const gov of governorates) {
     const area = gov.areas.find((a) => a.slug === decoded || a.ar === decoded)
     if (area) return { area, governorate: gov }

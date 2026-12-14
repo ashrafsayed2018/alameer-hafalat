@@ -83,6 +83,30 @@ export const HomeFaqs = [
   },
 ]
 
+// Gallery: "أحدث أعمالنا" section (newest first)
+export const LatestWorks = [
+  { image: '/images/latest/vip-chairs-1.webp', title: 'تأجير كراسي VIP' },
+  { image: '/images/latest/benches.webp', title: 'تأجير البنشات' },
+  { image: '/images/latest/heaters-1.webp', title: 'تأجير الدفايات' },
+  { image: '/images/latest/heaters-2.webp', title: 'تأجير الدفايات' },
+  { image: '/images/latest/american-sofa.webp', title: 'تأجير الكنب الأمريكي' },
+  { image: '/images/latest/matrooq-sofa-1.webp', title: 'تأجير الكنب المطروق' },
+  { image: '/images/latest/matrooq-sofa-2.webp', title: 'تأجير الكنب المطروق' },
+  { image: '/images/latest/matrooq-sofa-3.webp', title: 'تأجير الكنب المطروق' },
+  { image: '/images/latest/heaters-3.webp', title: 'تأجير الدفايات' },
+  { image: '/images/latest/black-gold-carpet-1.webp', title: 'تأجير سجاد أسود في ذهبي' },
+  { image: '/images/latest/black-gold-carpet-2.webp', title: 'تأجير سجاد أسود في ذهبي' },
+  { image: '/images/latest/red-carpet-runner.webp', title: 'تأجير سجادة الممر الأحمر' },
+  { image: '/images/latest/white-stretch-table.webp', title: 'تأجير طاولة استرتش أبيض' },
+  { image: '/images/latest/gem-table.webp', title: 'تأجير طاولة الجيم' },
+  { image: '/images/latest/vip-table-1.webp', title: 'تأجير طاولة VIP' },
+  { image: '/images/latest/vip-table-2.webp', title: 'تأجير طاولة VIP' },
+  { image: '/images/latest/vip-table-3.webp', title: 'تأجير طاولة VIP' },
+  { image: '/images/latest/gold-chairs-1.webp', title: 'تأجير كراسي ذهبي' },
+  { image: '/images/latest/gold-chairs-2.webp', title: 'تأجير كراسي ذهبي' },
+  { image: '/images/latest/vip-chairs-2.webp', title: 'تأجير كراسي VIP' },
+]
+
 export const ServicesList = [
   {
     id: 1,
